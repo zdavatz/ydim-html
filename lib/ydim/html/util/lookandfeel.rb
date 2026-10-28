@@ -62,6 +62,7 @@ class Lookandfeel < SBSM::Lookandfeel
 			:invoice_interval		        =>	'Rechnungs-Intervall',
 			:inv_m											=>	'Nur Manuell',
 			:inv_3											=>	'Vierteljährlich',
+			:inv_1											=>	'Monatlich',
 			:inv_6											=>	'Halbjährlich',
 			:inv_12		  								=>	'Jährlich',
 			:inv_24		  								=>	'Alle zwei Jahre',

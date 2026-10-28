@@ -50,6 +50,12 @@ application.
 
 ## AUTO-INVOICE REMINDERS:
 
+Auto-invoices can recur monthly, quarterly, half-yearly, yearly, every two
+years, or be generated manually only. `ydimd` sends the invoice on its date and
+a reminder one month before it — for monthly auto-invoices that is the same day
+the previous invoice goes out, so leave the reminder body empty if no reminder
+is wanted.
+
 In an auto-invoice ("Vorlage"), a reminder body containing an
 `<invoice></invoice>` block has that block replaced on save with a plain-text
 table of the current items (quantity, text, currency, amount) and the net
