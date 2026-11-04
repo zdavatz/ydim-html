@@ -56,6 +56,9 @@ a reminder one month before it — for monthly auto-invoices that is the same da
 the previous invoice goes out, so leave the reminder body empty if no reminder
 is wanted.
 
+The invoice date ("Rechnungsdatum") is mandatory: it is the date the next
+invoice is generated and sent, so a new auto-invoice cannot be saved without it.
+
 In an auto-invoice ("Vorlage"), a reminder body containing an
 `<invoice></invoice>` block has that block replaced on save with a plain-text
 table of the current items (quantity, text, currency, amount) and the net
