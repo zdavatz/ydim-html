@@ -1,6 +1,7 @@
 GEM
   remote: https://rubygems.org/
   specs:
+    base64 (0.3.0)
     byebug (11.1.3)
     chrono_logger (1.1.2)
     clogger (2.4.0)
@@ -15,16 +16,21 @@ GEM
     hpricot (0.8.6)
     htmlgrid (1.2.3)
       sbsm (>= 1.2.7)
-    mail (2.7.1)
+    logger (1.7.0)
+    mail (2.9.1)
+      logger
       mini_mime (>= 0.1.1)
+      net-imap
+      net-pop
+      net-smtp
     method_source (1.0.0)
     mimemagic (0.4.3)
       nokogiri (~> 1)
       rake
-    mini_mime (1.1.2)
+    mini_mime (1.1.5)
     minitest (5.17.0)
     needle (1.3.0)
-    net-imap (0.3.4)
+    net-imap (0.6.10)
       date
       net-protocol
     net-pop (0.1.2)
@@ -33,7 +39,7 @@ GEM
       timeout
     net-smtp (0.3.3)
       net-protocol
-    nokogiri (1.16.3-x86_64-linux)
+    nokogiri (1.19.7-x86_64-linux-gnu)
       racc (~> 1.4)
     odba (1.1.8)
     pg (1.4.5)
@@ -49,14 +55,14 @@ GEM
       pry (~> 0.11)
       yard (~> 0.9.11)
     racc (1.7.3)
-    rack (2.2.8.1)
+    rack (2.2.26)
     rackup (1.0.0)
       rack (< 3)
       webrick
     rake (13.0.6)
     rclconf (1.0.0)
     regexp_parser (2.6.2)
-    rexml (3.2.5)
+    rexml (3.5.2)
     rmagick (5.3.0)
       pkg-config (~> 1.4)
     rrba (1.0.0)
@@ -73,16 +79,18 @@ GEM
       diff-lcs (>= 1.2.0, < 2.0)
       rspec-support (~> 3.12.0)
     rspec-support (3.12.0)
-    rubyzip (2.3.2)
+    rubyzip (3.9.0)
     sbsm (1.6.1)
       chrono_logger
       hpricot
       mail
       mimemagic
       rack
-    selenium-webdriver (4.7.1)
+    selenium-webdriver (4.44.0)
+      base64 (~> 0.2)
+      logger (~> 1.4)
       rexml (~> 3.2, >= 3.2.5)
-      rubyzip (>= 1.2.2, < 3.0)
+      rubyzip (>= 1.2.2, < 4.0)
       websocket (~> 1.0)
     simplecov (0.22.0)
       docile (~> 1.1)
@@ -95,12 +103,12 @@ GEM
       power_assert
     timeout (0.3.1)
     transaction-simple (1.4.0.2)
-    watir (7.2.2)
+    watir (7.3.0)
       regexp_parser (>= 1.2, < 3)
       selenium-webdriver (~> 4.2)
-    webrick (1.8.1)
+    webrick (1.9.2)
     websocket (1.2.9)
-    yard (0.9.36)
+    yard (0.9.47)
     ydbd-pg (0.5.9)
       pg
       ydbi (= 0.5.9)
@@ -138,7 +146,7 @@ DEPENDENCIES
   clogger
   flexmock
   htmlgrid (>= 1.0.8)
-  mail (= 2.7.1)
+  mail (>= 2.9.1)
   minitest
   net-imap
   net-pop

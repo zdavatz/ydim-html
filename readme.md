@@ -113,6 +113,19 @@ When several Dependabot PRs touch `Gemfile.lock`, merging one usually makes
 the next conflict; apply the remaining version bumps to `Gemfile.lock` by hand
 on master and close the PR.
 
+To update gems yourself (e.g. for Dependabot security alerts), the deployment
+setting has to be lifted while the lockfile is rewritten, then restored:
+
+    export PATH=/home/zdavatz/.rbenv/versions/3.2.0/bin:$PATH
+    bundle config set --local deployment false
+    bundle lock --update <gem> ... --conservative
+    bundle config set --local deployment true
+    bundle install
+
+Before restarting the live service, a second instance can be smoke-tested with
+`timeout 40 bundle exec rackup --port 8051` (it needs the same ydimd and
+`/etc/ydim` config, and stops by itself).
+
 ## DEVELOPERS:
 
 * Masaomi Hatakeyama
