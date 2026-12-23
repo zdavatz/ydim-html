@@ -91,6 +91,28 @@ A bash script covering steps 2 and 12 is found under
 `example_site/install_needed_sw.sh`. Note that it still pins Ruby 2.4.0 and
 PostgreSQL 10.1 — adapt `RUBY_VERSION` before using it.
 
+## UPDATING THE LIVE SITE (ydim.ywesee.com):
+
+The live service is not run from `example_site/service`. Its daemontools
+directory is the untracked `svc/` in the checkout (`/etc/service/ydim-html`
+links to it); `svc/run` starts `bundle exec rackup --port 8050` as `zdavatz`
+with rbenv's Ruby 3.2.0 (`/home/zdavatz/.rbenv/versions/3.2.0/bin`) and the
+gems in `vendor/` (`BUNDLE_DEPLOYMENT`, `BUNDLE_PATH: vendor`).
+
+    cd /var/www/ydim.ywesee.com
+    git pull
+    PATH=/home/zdavatz/.rbenv/versions/3.2.0/bin:$PATH bundle install   # only if Gemfile.lock changed
+    svc -h /etc/service/ydim-html                                       # restart
+
+Code is loaded once at start, so every change needs the restart; `/etc/crontab`
+also restarts the service daily at 06:00. Check with
+`curl -sI http://localhost:8050/` (the `Server:` header shows the WEBrick
+version) and by logging in and saving an auto-invoice.
+
+When several Dependabot PRs touch `Gemfile.lock`, merging one usually makes
+the next conflict; apply the remaining version bumps to `Gemfile.lock` by hand
+on master and close the PR.
+
 ## DEVELOPERS:
 
 * Masaomi Hatakeyama

@@ -100,7 +100,7 @@ Server side, each `ajax_*` event returns a `VOLATILE` state whose `VIEW` is a *s
 - `etc/trans_handler.yml` — copied from oddb.org; its shortcuts (`/medikamente`, `/interaktionen`, …) have nothing to do with YDIM.
 - `Manifest.txt`, `pkg/*.gem`, `.travis.yml` — from the era when this shipped as a gem on Travis.
 - `bin/ydimd` — the **server** daemon, vendored here in `4ad52d3`; it belongs to the ydim service, not to this front-end.
-- `example_site/install_needed_sw.sh` still pins Ruby 2.4.0 and PostgreSQL 10.1, while `example_site/service/*/run` invoke `bundle-320` / `ruby-320` (Ruby 3.2). The run scripts reflect the current deployment.
+- `example_site/install_needed_sw.sh` still pins Ruby 2.4.0 and PostgreSQL 10.1, while `example_site/service/*/run` invoke `/usr/local/bin/bundle-320` as `apache`. Neither matches production: the live service is the untracked `svc/` directory in this checkout (`/etc/service/ydim-html` → `svc/`), whose `run` uses rbenv's Ruby 3.2.0 as `zdavatz`. Install gems with `PATH=/home/zdavatz/.rbenv/versions/3.2.0/bin:$PATH bundle install` (deployment mode, into `vendor/`) and restart with `svc -h /etc/service/ydim-html`; code changes take effect only after a restart (cron also restarts daily at 06:00). See "UPDATING THE LIVE SITE" in `readme.md`.
 
 ## Code style
 
